@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ r.name }} | My Universe</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='universe.css') }}">
+</head>
+<body>
+  <canvas id="space" {% if has_photo %}data-photo="{{ url_for('static', filename='photo.jpg') }}"{% endif %}></canvas>
+
+  <div id="intro">
+    {% if has_photo %}<img src="{{ url_for('static', filename='photo.jpg') }}" alt="Photo of {{ r.name }}">{% endif %}
+    <h1>{{ r.name }}</h1>
+    <p class="title">{{ r.title }}</p>
+    <p>{{ r.about }}</p>
+    <button id="enter">Enter my universe</button>
+    <a href="{{ url_for('resume') }}">View simple resume</a>
+  </div>
+
+  <header>
+    <strong>{{ r.name }}'s Universe</strong>
+    <a href="{{ url_for('resume') }}">Simple resume</a>
+  </header>
+  <p id="hint">Drag to rotate. Tap a planet to visit.</p>
+
+  <!-- Planet names. These links also work if 3D cannot load. -->
+  <nav id="menu">
+    {% for p in r.places %}
+      <a href="{{ url_for('place', slug=p.slug) }}" data-color="{{ p.color }}" data-slug="{{ p.slug }}"
+         {% if p.slug == 'skills' %}data-moons="{{ r.skills|length }}"{% endif %}>{{ p.planet }}</a>
+    {% endfor %}
+  </nav>
+  <div id="fade"></div>
+
+  <script type="module" src="{{ url_for('static', filename='universe.js') }}"></script>
+</body>
+</html>

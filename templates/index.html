@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ r.name }} | Resume</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <button onclick="location.href='{{ url_for('universe') }}'">My Universe</button>
+    <button onclick="document.body.classList.toggle('dark')">Dark / Light</button>
+    <button onclick="window.print()">Download PDF</button>
+  </nav>
+
+  <main>
+    <header>
+      {% if has_photo %}
+        <img src="{{ url_for('static', filename='photo.jpg') }}" alt="Photo of {{ r.name }}">
+      {% endif %}
+      <div>
+        <h1>{{ r.name }}</h1>
+        <p class="title">{{ r.title }}</p>
+        <p class="contact">
+          {% if r.city %}<span>{{ r.city }}</span>{% endif %}
+          {% if r.email %}<a href="mailto:{{ r.email }}">{{ r.email }}</a>{% endif %}
+          {% if r.phone %}<span>{{ r.phone }}</span>{% endif %}
+          {% if r.github %}<a href="{{ r.github }}">GitHub</a>{% endif %}
+          {% if r.linkedin %}<a href="{{ r.linkedin }}">LinkedIn</a>{% endif %}
+        </p>
+      </div>
+    </header>
+
+    {% if r.about %}
+    <section>
+      <h2>About Me</h2>
+      <p>{{ r.about }}</p>
+    </section>
+    {% endif %}
+
+    {% if r.education %}
+    <section>
+      <h2>Education</h2>
+      {% for e in r.education %}
+      <article>
+        <div class="row"><h3>{{ e.course }}</h3><span>{{ e.year }}</span></div>
+        <p>{{ e.place }}</p>
+        {% if e.score %}<p class="muted">Score: {{ e.score }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if r.skills %}
+    <section>
+      <h2>Skills</h2>
+      <ul class="skills">
+        {% for s in r.skills %}<li>{{ s }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if r.projects %}
+    <section>
+      <h2>Projects</h2>
+      {% for p in r.projects %}
+      <article>
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.description }}</p>
+        {% if p.link %}<p><a href="{{ p.link }}">View project</a></p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if r.experience %}
+    <section>
+      <h2>Experience</h2>
+      {% for x in r.experience %}
+      <article>
+        <div class="row"><h3>{{ x.role }}</h3><span>{{ x.year }}</span></div>
+        <p>{{ x.company }}</p>
+        <p class="muted">{{ x.description }}</p>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% for p in r.places if p.timeline %}
+      {% if loop.first %}<section><h2>Achievements</h2><ul>{% endif %}
+      {% for t in p.timeline %}{% for i in t['items'] if t.year != '3rd year' and i != 'Python internship' %}<li>{{ i }} ({{ p.planet }})</li>{% endfor %}{% endfor %}
+      {% if loop.last %}{% for q in r.places if q.highlight %}<li><strong>{{ q.highlight }}</strong></li>{% endfor %}</ul></section>{% endif %}
+    {% endfor %}
+  </main>
+</body>
+</html>
