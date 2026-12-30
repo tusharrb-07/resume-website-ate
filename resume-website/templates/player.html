@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Passions | {{ r.name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='player.css') }}">
+</head>
+<body>
+  <div id="hero">
+    <canvas id="scene"></canvas>
+    <a class="back" href="{{ url_for('universe') }}#in">&#128640; Back to universe</a>
+    <h1>MY PASSIONS</h1>
+  </div>
+
+  <main>
+    <h2>Game Arena</h2>
+    <div class="grid">
+      {% for g in r.player.games %}
+      <article class="panel tilt">
+        <div class="icon">{{ g.icon }}</div>
+        <h3>{{ g.name }}</h3>
+        <p class="handle">{{ g.handle }}</p>
+        <dl>{% for k, v in g.stats %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+        <p class="win">&#129351; {{ g.win }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <h2>Stage and Events</h2>
+    <div class="grid">
+      {% for e in r.player.events %}
+      <article class="panel tilt"><h3>B.Tech {{ e.year }}</h3><ul>{% for i in e['items'] %}<li>{{ i }}</li>{% endfor %}</ul></article>
+      {% endfor %}
+    </div>
+
+    <h2>Gym Freak</h2>
+    <div class="gym">
+      <figure class="tilt"><img src="{{ url_for('static', filename='gym.jpg') }}" alt="{{ r.name }} at the gym" loading="lazy"></figure>
+      <blockquote>&ldquo;{{ r.player.motto }}&rdquo;</blockquote>
+    </div>
+
+    <h2>Anime Shelf</h2>
+    {% if r.player.top %}<p class="top">Top picks: {{ r.player.top|join(' · ') }}</p>{% endif %}
+    <div id="filters">
+      <button data-group="all" class="on">All</button>
+      {% for group in r.player.anime %}<button data-group="{{ group }}">{{ group }}</button>{% endfor %}
+    </div>
+    <div id="stage"><div id="ring">
+      {% for group, titles in r.player.anime.items() %}
+        {% for t in titles %}
+        <div class="anime g{{ loop.index0 % 4 }}" data-group="{{ group }}">
+          <span>{{ {'Action':'⚔️','Mind Games':'🧠','Sports':'🏐','Feels':'🌸'}.get(group, '⭐') }}</span>
+          <strong>{{ t }}</strong><small>{{ group }}</small>
+        </div>
+        {% endfor %}
+      {% endfor %}
+    </div></div>
+    <p class="hint">Drag the cards to spin</p>
+  </main>
+
+  <script src="{{ url_for('static', filename='tilt.js') }}"></script>
+  <script src="{{ url_for('static', filename='shelf.js') }}"></script>
+  {% include "_three.html" %}
+  <script type="module" src="{{ url_for('static', filename='player.js') }}"></script>
+</body>
+</html>

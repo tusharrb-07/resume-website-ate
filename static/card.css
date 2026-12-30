@@ -1,0 +1,11 @@
+.card { --x:30%; --y:0%; position:relative; border:1px solid #7fdcff55; border-radius:18px; color:#eaf6ff;
+        background:radial-gradient(circle at var(--x) var(--y), #ffffff22, transparent 45%),
+                   linear-gradient(140deg, #16213fdd, #0a0f24ee);
+        box-shadow:0 24px 50px #000a, 0 0 28px #3fd0ff26, inset 0 1px 0 #ffffff33;
+        backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:transform .15s; }
+.card::before, .card::after { content:""; position:absolute; width:22px; height:22px; border:2px solid var(--c, #5ee6ff); pointer-events:none; }
+.card::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-radius:18px 0 0 0; }
+.card::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-radius:0 0 18px 0; }
+.tag { font:700 11px/1 Consolas, monospace; letter-spacing:3px; color:var(--c, #5ee6ff); }
+.chips { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.chips li { border:1px solid var(--c, #5ee6ff); border-radius:6px; padding:3px 12px; background:#ffffff0d; font-size:14px; }

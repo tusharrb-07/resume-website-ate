@@ -8,18 +8,21 @@
 </head>
 <body style="--c: #9aa0b8">
   <div id="hero">
-    <canvas id="scene" data-kind="construction" data-sign="2027"></canvas>
+    <canvas id="scene" data-kind="construction" data-sign="2027" data-board='[]'></canvas>
     <a class="back" href="../../index.html#in">&#128640; Back to universe</a>
   </div>
 
   <main>
+    <div class="head card tilt"><span class="tag">&#9679; PLANET 2027</span>
     <h1>Coming Soon</h1>
     
     <p class="muted">2027</p>
     
 
+    </div>
+
     
-    <section><h2>My experience</h2><p>A new planet, still under construction.</p></section>
+    <section class="card tilt"><h2>My experience</h2><p>A new planet, still under construction.</p></section>
 
     
 
@@ -29,6 +32,10 @@
     
     
   </main>
+  <script src="../../static/tilt.js"></script>
+  
+
+<script type="importmap">{ "imports": { "three": "../../static/vendor/three.module.js" } }</script>
   <script type="module" src="../../static/scene.js"></script>
 </body>
 </html>

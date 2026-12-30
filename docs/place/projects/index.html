@@ -8,15 +8,18 @@
 </head>
 <body style="--c: #ff6b6b">
   <div id="hero">
-    <canvas id="scene" data-kind="lab" data-sign="Projects"></canvas>
+    <canvas id="scene" data-kind="lab" data-sign="Projects" data-board='[]'></canvas>
     <a class="back" href="../../index.html#in">&#128640; Back to universe</a>
   </div>
 
   <main>
+    <div class="head card tilt"><span class="tag">&#9679; PLANET PROJECTS</span>
     <h1>My Projects</h1>
     
     <p class="muted"></p>
     
+
+    </div>
 
     
     
@@ -26,7 +29,7 @@
     
     
       
-        <section><h2>Personal Resume Website</h2><p>A resume website made with Python and Flask. All details are stored in a JSON file, so it is easy to update.</p>
+        <section class="card tilt"><h2>Personal Resume Website</h2><p>A resume website made with Python and Flask. All details are stored in a JSON file, so it is easy to update.</p>
           </section>
       
     
@@ -34,6 +37,10 @@
     
     
   </main>
+  <script src="../../static/tilt.js"></script>
+  
+
+<script type="importmap">{ "imports": { "three": "../../static/vendor/three.module.js" } }</script>
   <script type="module" src="../../static/scene.js"></script>
 </body>
 </html>

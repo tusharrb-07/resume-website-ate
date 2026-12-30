@@ -1,3 +1,4 @@
+@import url("card.css");
 * { box-sizing:border-box; }
 body { margin:0; height:100vh; height:100dvh; overflow:hidden; background:#060818; color:#e8ecff;
        font:16px/1.6 "Segoe UI", Arial, sans-serif; }
@@ -9,15 +10,29 @@ header { position:fixed; top:0; left:0; right:0; display:flex; justify-content:s
          white-space:nowrap; text-shadow:0 0 6px #000; }
 #menu { position:fixed; bottom:0; left:0; right:0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:12px; }
 #menu a { color:#fff; text-decoration:none; background:#ffffff14; border:1px solid #ffffff33; border-radius:20px; padding:3px 12px; font-size:14px; }
-#intro { position:fixed; inset:0; z-index:5; overflow:auto; display:flex; flex-direction:column;
-         justify-content:safe center; align-items:center; gap:10px; text-align:center; padding:24px;
-         background:#05060fe6; transition:opacity .8s, visibility .8s; }
-#intro img { width:170px; height:170px; flex:none; border-radius:50%; border:3px solid #ffd166; box-shadow:0 0 50px #ffb70388; }
-#intro h1 { margin:8px 0 0; font-size:clamp(1.8rem, 6vw, 3rem); line-height:1.2; }
-#intro p { margin:0; max-width:560px; }
-.title { color:#ffd166; font-weight:600; }
-#enter { margin-top:12px; padding:12px 28px; border:0; border-radius:30px; background:#ffd166; color:#111;
-         font:700 16px "Segoe UI", Arial, sans-serif; cursor:pointer; }
+#intro { position:fixed; inset:0; z-index:5; overflow:auto; display:flex; flex-wrap:wrap; gap:40px;
+         justify-content:center; justify-content:safe center; align-items:center; align-content:safe center; padding:24px;
+         background:radial-gradient(circle at 30% 50%, #10305ccc, #03040cf2 65%); transition:opacity .8s, visibility .8s; }
+.hero { position:relative; width:min(420px, 90vw); }
+.hero img { position:relative; display:block; width:100%; filter:drop-shadow(0 0 22px #36cfff99);
+            -webkit-mask-image:linear-gradient(#000 85%, transparent); mask-image:linear-gradient(#000 85%, transparent); }
+.ring { position:absolute; left:50%; top:45%; width:105%; aspect-ratio:1; border-radius:50%; translate:-50% -50%;
+        border:2px dashed #5ee6ff66; animation:spin 30s linear infinite; }
+.ring.two { width:88%; border:3px solid transparent; border-top-color:#b77bff; border-bottom-color:#5ee6ff; animation-duration:9s; }
+@keyframes spin { to { rotate:360deg; } }
+#intro .card { width:min(460px, 100%); padding:28px; }
+#intro h1 { margin:10px 0 0; font-size:clamp(1.8rem, 5vw, 2.7rem); line-height:1.15; }
+#intro .card > a { display:inline-block; margin-left:14px; }
+#intro .contact { display:flex; flex-wrap:wrap; gap:6px 16px; margin:10px 0; overflow-wrap:anywhere; }
+.title { color:#5ee6ff; font-weight:600; }
+#enter { margin-top:8px; padding:12px 24px; border:0; border-radius:8px; background:linear-gradient(90deg,#5ee6ff,#b77bff);
+         color:#06081a; font:700 16px "Segoe UI", Arial, sans-serif; cursor:pointer; box-shadow:0 0 24px #5ee6ff88; }
+#peek { position:fixed; left:18px; top:64px; width:280px; padding:16px 20px; pointer-events:none; opacity:0; }
+#peek.on { opacity:1; }
+#peek h3 { margin:8px 0 4px; } #peek p { margin:0; font-size:14px; color:#b8c6e8; }
+@media (max-width:700px) { #peek { display:none; } .hero { width:min(300px, 80vw); } }
+@media (prefers-reduced-motion: reduce) { .ring { animation:none; } }
 .entered #intro { opacity:0; visibility:hidden; }
 #fade { position:fixed; inset:0; z-index:6; background:#fff; opacity:0; pointer-events:none; }
+@media (max-width:700px) { #hint { bottom:104px; } }
 @media (max-width:700px) { #hint { bottom:104px; } }

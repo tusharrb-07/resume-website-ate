@@ -8,11 +8,12 @@
 </head>
 <body style="--c: {{ p.color }}">
   <div id="hero">
-    <canvas id="scene" data-kind="{{ p.scene }}" data-sign="{{ p.planet }}"></canvas>
+    <canvas id="scene" data-kind="{{ p.scene }}" data-sign="{{ p.planet }}" data-board='{{ p.board|tojson }}'></canvas>
     <a class="back" href="{{ url_for('universe') }}#in">&#128640; Back to universe</a>
   </div>
 
   <main>
+    <div class="head card tilt"><span class="tag">&#9679; PLANET {{ p.planet|upper }}</span>
     <h1>{{ p.title }}</h1>
     {% if p.place %}<p class="place">{{ p.place }}</p>{% endif %}
     <p class="muted">{{ p.years }}{% if p.score %} &middot; Score: {{ p.score }}{% endif %}</p>
@@ -21,30 +22,35 @@
         <a href="https://www.google.com/maps/search/?api=1&query={{ p.lat }},{{ p.lng }}">Open in map</a></p>
     {% endif %}
 
-    {% if p.highlight %}<section class="highlight"><h2>&#11088; Highlight</h2><p>{{ p.highlight }}</p></section>{% endif %}
-    {% if p.story %}<section><h2>My experience</h2><p>{{ p.story }}</p></section>{% endif %}
+    </div>
+
+    {% if p.highlight %}<section class="highlight card tilt"><h2>&#11088; Highlight</h2><p>{{ p.highlight }}</p></section>{% endif %}
+    {% if p.story %}<section class="card tilt"><h2>My experience</h2><p>{{ p.story }}</p></section>{% endif %}
 
     {% for t in p.timeline %}
-      <section><h2>{{ t.year }}</h2><ul>{% for i in t['items'] %}<li>{{ i }}</li>{% endfor %}</ul></section>
+      <section class="card tilt"><h2>{{ t.year }}</h2><ul>{% for i in t['items'] %}<li>{{ i }}</li>{% endfor %}</ul></section>
     {% endfor %}
 
     {% if p.slug == 'skills' %}
-      <section><ul class="chips">{% for s in r.skills %}<li>{{ s }}</li>{% endfor %}</ul></section>
+      <section class="card tilt"><h2>What I know</h2><ul class="chips">{% for s in r.skills %}<li>{{ s }}</li>{% endfor %}</ul></section>
+      <section class="card tilt"><h2>Currently learning</h2><ul class="chips live">{% for s in r.learning %}<li>{{ s }}</li>{% endfor %}</ul></section>
     {% endif %}
     {% if p.slug == 'projects' %}
       {% for pr in r.projects %}
-        <section><h2>{{ pr.name }}</h2><p>{{ pr.description }}</p>
+        <section class="card tilt"><h2>{{ pr.name }}</h2><p>{{ pr.description }}</p>
           {% if pr.link %}<a href="{{ pr.link }}">View project</a>{% endif %}</section>
       {% endfor %}
     {% endif %}
 
-    {% if p.funny %}<section><h2>&#128514; Funny moments</h2><ul>{% for f in p.funny %}<li>{{ f }}</li>{% endfor %}</ul></section>{% endif %}
+    {% if p.funny %}<section class="card tilt"><h2>&#128514; Funny moments</h2><ul>{% for f in p.funny %}<li>{{ f }}</li>{% endfor %}</ul></section>{% endif %}
     {% if photos %}
-      <section><h2>&#128248; Memories</h2><div class="gallery">
+      <section class="card tilt"><h2>&#128248; Memories</h2><div class="gallery">
         {% for f in photos %}<img src="{{ url_for('static', filename='memories/' ~ p.slug ~ '/' ~ f) }}" alt="Memory from {{ p.planet }}" loading="lazy">{% endfor %}
       </div></section>
     {% endif %}
   </main>
+  <script src="{{ url_for('static', filename='tilt.js') }}"></script>
+  {% include "_three.html" %}
   <script type="module" src="{{ url_for('static', filename='scene.js') }}"></script>
 </body>
 </html>

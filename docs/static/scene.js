@@ -1,106 +1,157 @@
-// A small cartoon-style 3D world for each planet. Drag to look around.
-import * as THREE from "./vendor/three.module.js";
+// A futuristic night-time 3D world for each planet. Drag to look around.
+import * as THREE from "three";
+import { glowRenderer } from "./bloom.js";
 
 const canvas = document.getElementById("scene");
 const kind = canvas.dataset.kind;
+const accent = getComputedStyle(document.body).getPropertyValue("--c").trim();
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene();
+scene.background = new THREE.Color("#060818");
+scene.fog = new THREE.Fog("#060818", 45, 100);
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
-scene.add(new THREE.HemisphereLight("#ffffff", "#7a8fb0", 1.6));
-const sun = new THREE.DirectionalLight("#fff1d0", 1.8);
-sun.position.set(8, 14, 10);
-scene.add(sun);
+scene.add(new THREE.HemisphereLight("#8fb4ff", "#1a0f33", 1.3));
+const key = new THREE.DirectionalLight("#cfe0ff", 1.6);
+key.position.set(8, 14, 12);
+scene.add(key);
+for (const [color, x] of [[accent, -10], ["#ff3fd0", 10]]) {
+  const lamp = new THREE.PointLight(color, 120, 30);
+  lamp.position.set(x, 4, 7);
+  scene.add(lamp);
+}
 
-// Three flat shades give the anime (cel shaded) look
-const steps = new THREE.DataTexture(new Uint8Array([120, 190, 255]), 3, 1, THREE.RedFormat);
-steps.needsUpdate = true;
-const toon = color => new THREE.MeshToonMaterial({ color, gradientMap: steps });
-const ink = new THREE.LineBasicMaterial({ color: "#23243a" });
-
-function add(geometry, color, x, y, z, outline = true) {
-  const mesh = new THREE.Mesh(geometry, toon(color));
+const metal = color => new THREE.MeshStandardMaterial({ color, metalness: 0.65, roughness: 0.3 });
+const neon = color => new THREE.MeshBasicMaterial({ color });
+function add(geometry, material, x, y, z, edge = accent) {
+  const mesh = new THREE.Mesh(geometry, material);
   mesh.position.set(x, y, z);
-  if (outline) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 25), ink));
+  if (edge) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 25), new THREE.LineBasicMaterial({ color: edge })));
   scene.add(mesh);
   return mesh;
 }
-const box = (w, h, d, color, x, y, z) => add(new THREE.BoxGeometry(w, h, d), color, x, y + h / 2, z);
+const box = (w, h, d, material, x, y, z, edge = accent) => add(new THREE.BoxGeometry(w, h, d), material, x, y + h / 2, z, edge);
 
-add(new THREE.CylinderGeometry(17, 15, 1.5, 48), "#7ccf6b", 0, -0.75, 0);   // ground
-box(2.4, 0.05, 9, "#e8d3a8", 0, 0, 6);                                       // path
+// Floating platform with a glowing grid
+add(new THREE.CylinderGeometry(14, 11, 1.2, 8), metal("#141a36"), 0, -0.6, 0);
+const grid = new THREE.GridHelper(20, 24, accent, "#25305c");
+grid.position.y = 0.02;
+scene.add(grid);
+const rings = [14.8, 16.2].map((r, i) => {
+  const ring = add(new THREE.TorusGeometry(r, 0.06, 8, 160, Math.PI * 1.7), neon(i ? "#ff3fd0" : accent), 0, -0.6 - i * 0.6, 0, null);
+  ring.rotation.x = Math.PI / 2;
+  return ring;
+});
 
-function windows(width, floors, z) {
+const windowColors = ["#4fb8d8", "#e0b062", "#1c2850"].map(neon);
+function tower(w, floors, d, x, z, color) {
+  const h = floors * 1.4 + 0.6;
+  box(w, h, d, metal(color), x, 0, z);
+  const n = Math.floor(w / 0.85);
   for (let f = 0; f < floors; f++)
-    for (let x = -width / 2 + 1.1; x <= width / 2 - 1; x += 1.7)
-      if (f > 0 || Math.abs(x) > 1.3) box(0.9, 1, 0.1, "#8fd3ff", x, 0.6 + f * 1.9, z);
+    for (let i = 0; i < n; i++) {
+      if (f === 0 && Math.abs(x + (i - (n - 1) / 2) * 0.85) < 1) continue;   // leave room for the door
+      box(0.55, 0.8, 0.06, windowColors[(i * 7 + f * 3) % 5 === 0 ? 2 : (i + f) % 4 === 0 ? 1 : 0],
+          x + (i - (n - 1) / 2) * 0.85, 0.5 + f * 1.4, z + d / 2 + 0.02, null);
+    }
+  box(w + 0.3, 0.18, d + 0.3, metal("#2b3562"), x, h, z);
+  return h;
+}
+const door = z => box(1.4, 1.5, 0.1, neon(accent), 0, 0, z, "#ffffff");
+
+const spinners = [];
+function halo(y, radius, tilt) {
+  const t = add(new THREE.TorusGeometry(radius, 0.07, 8, 100), neon(accent), 0, y, -1, null);
+  t.rotation.x = Math.PI / 2 + tilt;
+  spinners.push(t);
 }
 
 if (kind === "school") {
-  box(13, 2.6, 4, "#ffd9a0", 0, 0, -1);
-  const roof = add(new THREE.CylinderGeometry(2.6, 2.6, 13.8, 3), "#e0604c", 0, 3.45, -1);
-  roof.rotation.set(0, 0, Math.PI / 2);
-  roof.scale.x = 0.65;
-  windows(13, 1, 1.05);
-  box(1.4, 1.9, 0.15, "#8a5a3b", 0, 0, 1.05);
+  tower(12, 2, 3.6, 0, -1, "#3a2c4a"); door(0.85);
+  tower(3.4, 3, 3.8, 0, -1.2, "#4a3858");
+  halo(8.6, 2.6, 0.12);
 } else if (kind === "college") {
-  box(13, 4.2, 4, "#fff0d2", 0, 0, -1);
-  box(13.6, 0.4, 4.6, "#c8553d", 0, 4.2, -1);
-  box(4, 5.4, 4.4, "#ffe2b0", 0, 0, -1);
-  add(new THREE.ConeGeometry(3.2, 1.6, 4), "#c8553d", 0, 6.2, -1).rotation.y = Math.PI / 4;
-  windows(13, 2, 1.25);
-  for (const x of [-1.6, -0.8, 0.8, 1.6]) add(new THREE.CylinderGeometry(0.16, 0.16, 2.6, 12), "#ffffff", x, 1.3, 1.7);
-  box(1.2, 1.9, 0.15, "#8a5a3b", 0, 0, 1.25);
+  tower(13, 3, 3.6, 0, -2, "#1f3a55"); tower(4.6, 4, 4, 0, -1.6, "#26486a"); door(0.45);
+  add(new THREE.SphereGeometry(1.8, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), metal("#2b6f86"), 0, 6.4, -1.6);
+  for (const x of [-2.6, 2.6]) add(new THREE.CylinderGeometry(0.14, 0.14, 5.6, 12), neon(accent), x, 2.8, 1, null);
 } else if (kind === "institute") {
-  box(6, 6.4, 4, "#e9f0ff", 0, 0, -1.4);
-  box(4.4, 4.4, 4, "#ffb86b", -5.2, 0, -1);
-  box(4.4, 4.4, 4, "#ffb86b", 5.2, 0, -1);
-  box(6.4, 0.4, 4.4, "#4f7cff", 0, 6.4, -1.4);
-  windows(6, 3, 0.65);
-  for (const side of [-5.2, 5.2])
-    for (let f = 0; f < 2; f++) for (const x of [-1.2, 0, 1.2]) box(0.8, 1, 0.1, "#8fd3ff", side + x, 0.8 + f * 1.9, 1.05);
-  box(1.8, 2, 0.15, "#2c3e70", 0, 0, 0.65);
+  tower(5.2, 6, 3.6, 0, -2, "#1b2554"); door(-0.15);
+  tower(4.2, 3, 3.6, -5, -1, "#2a2f66"); tower(4.2, 3, 3.6, 5, -1, "#2a2f66");
+  box(5.6, 0.3, 0.8, metal("#3b4a90"), -2.8, 2.6, -1); box(5.6, 0.3, 0.8, metal("#3b4a90"), 2.8, 2.6, -1);
+  box(0.12, 3, 0.12, metal("#8fa4ff"), 0, 9.1, -2);
+  add(new THREE.SphereGeometry(0.28, 16, 12), neon("#ff3fd0"), 0, 12.3, -2, null);
+
 } else if (kind === "lab") {
-  box(9, 3.4, 4, "#e7d6ff", 0, 0, -1);
-  box(9.6, 0.4, 4.6, "#6b4fa3", 0, 3.4, -1);
-  windows(9, 1, 1.05);
-  box(1.6, 2, 0.15, "#3b2d5c", 0, 0, 1.05);
-  add(new THREE.SphereGeometry(1.3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), "#8fd3ff", -2.6, 3.8, -1);
+  tower(9, 2, 4, 0, -1.2, "#33245c"); door(0.85);
+  add(new THREE.SphereGeometry(2.2, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+      new THREE.MeshStandardMaterial({ color: "#7fdcff", transparent: true, opacity: 0.25, metalness: 0.8, roughness: 0.1 }), 0, 3.6, -1.2);
+  const core = add(new THREE.IcosahedronGeometry(0.8, 0), neon(accent), 0, 4.6, -1.2, "#ffffff");
+  spinners.push(core);
 } else {
-  for (let f = 0; f < 3; f++) box(7 - f * 1.6, 1.6, 3.4, f % 2 ? "#c9ccd8" : "#aeb2c2", 0, f * 1.6, -1);
-  box(0.4, 9, 0.4, "#ffc233", -5.5, 0, -1);
-  box(7, 0.4, 0.4, "#ffc233", -2.4, 9, -1);
-  box(0.08, 2, 0.08, "#23243a", 0.4, 7, -1);
+  for (let f = 0; f < 4; f++)
+    add(new THREE.BoxGeometry(7 - f * 1.3, 1.5, 3.6 - f * 0.5), new THREE.MeshBasicMaterial({ color: "#1a2350", wireframe: f > 1 }), 0, 0.75 + f * 1.5, -1);
+  halo(7.4, 2, 0.3);
 }
 
-// Trees, clouds and a signboard
-for (const [x, z] of [[-9, 3], [-11, -3], [9, 3], [11, -3], [-6, 7], [7, 7]]) {
-  add(new THREE.CylinderGeometry(0.22, 0.3, 1.4, 8), "#8a5a3b", x, 0.7, z);
-  add(new THREE.IcosahedronGeometry(1.2, 1), "#3fae5a", x, 2.2, z, false);
+// Name board on top of the building (text comes from "board" in resume.json)
+const [name, town] = JSON.parse(canvas.dataset.board);
+if (name) {
+  const c = document.createElement("canvas");
+  c.width = 1024; c.height = 220;
+  const x = c.getContext("2d");
+  x.fillStyle = "#070b1f"; x.fillRect(0, 0, 1024, 220);
+  x.strokeStyle = accent; x.lineWidth = 10; x.strokeRect(5, 5, 1014, 210);
+  x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillStyle = "#d4d8e4"; x.font = "bold 62px Arial"; x.fillText(name.toUpperCase(), 512, 82, 970);
+  x.fillStyle = accent; x.font = "bold 44px Arial"; x.fillText((town || "").toUpperCase(), 512, 165, 970);
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  const [y, z] = { school: [6.2, 0.85], college: [7.6, 0.6], institute: [10.5, -0.05], lab: [4.9, 1.0] }[kind] || [7, 1];
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 2.47), new THREE.MeshBasicMaterial({ map, fog: false }));
+  plate.position.set(0, y, z);
+  scene.add(plate);
 }
-const clouds = [[-11, 9, -7], [4, 11, -10], [12, 8, -5]].map(([x, y, z]) => {
-  const group = new THREE.Group();
-  for (let i = 0; i < 4; i++) {
-    const puff = new THREE.Mesh(new THREE.SphereGeometry(0.9 - Math.abs(i - 1.5) * 0.18, 16, 12), toon("#ffffff"));
-    puff.position.x = i * 0.9;
-    group.add(puff);
-  }
-  group.position.set(x, y, z);
-  scene.add(group);
-  return group;
-});
+
+// Neon trees and data beams
+for (const [x, z] of [[-9, 3], [-9.5, -3], [9, 3], [9.5, -3], [-5.5, 6.5], [5.5, 6.5]]) {
+  box(0.14, 1.3, 0.14, metal("#6b7ab5"), x, 0, z);
+  spinners.push(add(new THREE.OctahedronGeometry(0.75, 0), neon("#0c3f55"), x, 2.1, z, "#4dffd2"));
+}
+
+// Holographic sign with the planet name
 const board = document.createElement("canvas");
 board.width = 512; board.height = 160;
 const g = board.getContext("2d");
-g.fillStyle = "#23243a"; g.fillRect(0, 0, 512, 160);
-g.fillStyle = "#ffffff"; g.font = "bold 76px Arial"; g.textAlign = "center"; g.textBaseline = "middle";
-g.fillText(canvas.dataset.sign, 256, 84, 480);
-const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.12), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(board) }));
-sign.position.set(-3.8, 1.7, 5);
+g.strokeStyle = accent; g.lineWidth = 8; g.strokeRect(6, 6, 500, 148);
+g.fillStyle = "#ffffff"; g.font = "bold 72px Consolas, monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+g.fillText(canvas.dataset.sign.toUpperCase(), 256, 84, 470);
+const texture = new THREE.CanvasTexture(board);
+texture.colorSpace = THREE.SRGBColorSpace;
+const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.4), new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide }));
+sign.position.set(-4.6, 2, 5.4);
 scene.add(sign);
-box(0.2, 1.2, 0.2, "#8a5a3b", -3.8, 0, 4.95);
 
+// Flying drones, stars and rising data particles
+const drones = [0, 1, 2].map(i => {
+  const d = add(new THREE.OctahedronGeometry(0.28, 0), neon(i % 2 ? "#ff3fd0" : accent), 0, 0, 0, "#ffffff");
+  d.scale.x = 2.2;
+  return d;
+});
+function cloud(count, size, color, place) {
+  const pts = [];
+  for (let i = 0; i < count; i++) pts.push(...place());
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  const p = new THREE.Points(geo, new THREE.PointsMaterial({ color, size, fog: false }));
+  scene.add(p);
+  return p;
+}
+cloud(700, 0.25, "#cfe4ff", () => [(Math.random() - 0.5) * 160, Math.random() * 60 - 10, -40 - Math.random() * 40]);
+const dust = cloud(160, 0.09, accent, () => [(Math.random() - 0.5) * 22, Math.random() * 10, (Math.random() - 0.5) * 16]);
+
+const composer = glowRenderer(renderer, scene, camera, 0.28, 0.8);
 let turn = 0.35, dragX = null, touched = false;
 canvas.style.touchAction = "pan-y";
 canvas.onpointerdown = e => { dragX = e.clientX; touched = true; canvas.setPointerCapture(e.pointerId); };
@@ -112,8 +163,10 @@ canvas.onpointermove = e => {
 };
 
 function resize() {
-  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
-  camera.aspect = canvas.clientWidth / canvas.clientHeight;
+  const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio, 1.5);
+  renderer.setPixelRatio(ratio); renderer.setSize(w, h, false);
+  composer.setPixelRatio(ratio); composer.setSize(w, h);
+  camera.aspect = w / h;
   camera.updateProjectionMatrix();
 }
 addEventListener("resize", resize);
@@ -121,12 +174,19 @@ resize();
 
 const start = performance.now();
 renderer.setAnimationLoop(now => {
-  const t = (now - start) / 1000;
-  const angle = turn + (touched || calm ? 0 : Math.sin(t * 0.3) * 0.25);
+  const t = (now - start) / 1000, m = calm ? 0 : t;
+  const angle = turn + (touched || calm ? 0 : Math.sin(t * 0.3) * 0.3);
   const dist = 27 * Math.max(1, 1.15 / camera.aspect);
-  const zoomIn = calm ? 1 : 1 + Math.max(0, 1.2 - t) * 0.5;
-  camera.position.set(Math.sin(angle) * dist * zoomIn, dist * 0.34 * zoomIn, Math.cos(angle) * dist * zoomIn);
-  camera.lookAt(0, 2.5, 0);
-  if (!calm) clouds.forEach((c, i) => { c.position.x += 0.004 * (i + 1); if (c.position.x > 18) c.position.x = -20; });
-  renderer.render(scene, camera);
+  const zoomIn = calm ? 1 : 1 + Math.max(0, 1.5 - t) * 0.6;
+  camera.position.set(Math.sin(angle) * dist * zoomIn, dist * 0.32 * zoomIn, Math.cos(angle) * dist * zoomIn);
+  camera.lookAt(0, 3.6, 0);
+  spinners.forEach((s, i) => { s.rotation.z = m * (i % 2 ? -0.6 : 0.6); s.rotation.y = m * 0.4; });
+  rings.forEach((r, i) => (r.rotation.z = m * (i ? -0.3 : 0.2)));
+  drones.forEach((d, i) => {
+    const a = m * 0.5 + i * 2.1;
+    d.position.set(Math.cos(a) * (8 + i), 6 + i + Math.sin(a * 3) * 0.4, Math.sin(a) * (8 + i));
+    d.rotation.y = -a;
+  });
+  dust.position.y = (m * 0.5) % 3;
+  composer.render();
 });

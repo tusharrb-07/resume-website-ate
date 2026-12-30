@@ -27,6 +27,7 @@
           {% if r.phone %}<span>{{ r.phone }}</span>{% endif %}
           {% if r.github %}<a href="{{ r.github }}">GitHub</a>{% endif %}
           {% if r.linkedin %}<a href="{{ r.linkedin }}">LinkedIn</a>{% endif %}
+          {% if r.instagram %}<a href="{{ r.instagram }}">Instagram</a>{% endif %}
         </p>
       </div>
     </header>
@@ -57,6 +58,13 @@
       <ul class="skills">
         {% for s in r.skills %}<li>{{ s }}</li>{% endfor %}
       </ul>
+    </section>
+    {% endif %}
+
+    {% if r.learning %}
+    <section>
+      <h2>Currently Learning</h2>
+      <ul class="skills">{% for s in r.learning %}<li>{{ s }}</li>{% endfor %}</ul>
     </section>
     {% endif %}
 

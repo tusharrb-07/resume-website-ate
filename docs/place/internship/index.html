@@ -8,11 +8,12 @@
 </head>
 <body style="--c: #c77dff">
   <div id="hero">
-    <canvas id="scene" data-kind="lab" data-sign="Internship"></canvas>
+    <canvas id="scene" data-kind="lab" data-sign="Internship" data-board='["CTTC Extension Centre", "Bhawanipatna"]'></canvas>
     <a class="back" href="../../index.html#in">&#128640; Back to universe</a>
   </div>
 
   <main>
+    <div class="head card tilt"><span class="tag">&#9679; PLANET INTERNSHIP</span>
     <h1>Python Internship</h1>
     <p class="place">CTTC Extension Centre, Bhawanipatna (Ministry of MSME)</p>
     <p class="muted">2025 (3rd semester)</p>
@@ -21,8 +22,10 @@
         <a href="https://www.google.com/maps/search/?api=1&query=19.9187,83.1875">Open in map</a></p>
     
 
+    </div>
+
     
-    <section><h2>My experience</h2><p>I completed a Python internship during my 3rd semester.</p></section>
+    <section class="card tilt"><h2>My experience</h2><p>I completed a Python internship during my 3rd semester.</p></section>
 
     
 
@@ -32,6 +35,10 @@
     
     
   </main>
+  <script src="../../static/tilt.js"></script>
+  
+
+<script type="importmap">{ "imports": { "three": "../../static/vendor/three.module.js" } }</script>
   <script type="module" src="../../static/scene.js"></script>
 </body>
 </html>

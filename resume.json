@@ -1,12 +1,12 @@
 {
   "name": "Tushar Ranjan Bemal",
-  "title": "B.Tech Computer Science and Engineering Student",
-  "about": "I am a B.Tech Computer Science and Engineering student (2024-2028) who has completed a Python internship. I am learning C, Python and web development, and I am building projects to improve my skills.",
+  "title": "B.Tech CSE Student | Data Analytics and Cybersecurity Learner",
+  "about": "I am a B.Tech Computer Science and Engineering student (2024-2028) with a Python internship. I know the basics of C, and I am currently learning Data Analytics in depth along with Cybersecurity.",
   "city": "",
-  "email": "",
+  "email": "tusharanjanbemal73@gmail.com",
   "phone": "",
   "github": "",
-  "linkedin": "",
+  "linkedin": "https://www.linkedin.com/in/lt-tushar-90b59b343",
   "education": [
     {
       "course": "B.Tech, Computer Science and Engineering",
@@ -28,8 +28,9 @@
     }
   ],
   "skills": [
-    "C",
+    "C (basics)",
     "Python",
+    "Flask",
     "HTML",
     "CSS",
     "Git / GitHub"
@@ -64,7 +65,12 @@
       "story": "I found some true friends here and had wonderful teachers. I am truly grateful to them.",
       "highlight": "",
       "timeline": [],
-      "funny": []
+      "funny": [],
+      "planet_type": "rocky",
+      "board": [
+        "Balaji Govt. Higher Secondary School",
+        "Mahichala"
+      ]
     },
     {
       "slug": "12th",
@@ -88,7 +94,12 @@
           ]
         }
       ],
-      "funny": []
+      "funny": [],
+      "planet_type": "ice",
+      "board": [
+        "Khariar Autonomous College",
+        "Khariar"
+      ]
     },
     {
       "slug": "btech",
@@ -101,22 +112,19 @@
       "score": "",
       "lat": 20.1895,
       "lng": 85.7009,
-      "story": "Trying many things for the first time.",
+      "story": "Learning computer science and building my technical skills.",
       "highlight": "BPUT Hackathon 2026: my first hackathon. I managed the team and reviewed the code.",
       "timeline": [
         {
           "year": "1st year",
           "items": [
-            "First ramp walk in college"
+            "Completed C programming"
           ]
         },
         {
           "year": "2nd year",
           "items": [
-            "Python internship",
-            "First group dance performance",
-            "Managed an esports tournament at the fresher party and won 1st prize",
-            "1st prize in the Free Fire esports tournament at the annual function"
+            "Python internship"
           ]
         },
         {
@@ -126,7 +134,12 @@
           ]
         }
       ],
-      "funny": []
+      "funny": [],
+      "planet_type": "earth",
+      "board": [
+        "Konark Institute of Science and Technology",
+        "Bhubaneswar"
+      ]
     },
     {
       "slug": "internship",
@@ -142,7 +155,12 @@
       "story": "I completed a Python internship during my 3rd semester.",
       "highlight": "",
       "timeline": [],
-      "funny": []
+      "funny": [],
+      "planet_type": "lava",
+      "board": [
+        "CTTC Extension Centre",
+        "Bhawanipatna"
+      ]
     },
     {
       "slug": "skills",
@@ -158,7 +176,9 @@
       "story": "",
       "highlight": "",
       "timeline": [],
-      "funny": []
+      "funny": [],
+      "planet_type": "earth",
+      "board": []
     },
     {
       "slug": "projects",
@@ -172,6 +192,26 @@
       "lat": null,
       "lng": null,
       "story": "",
+      "highlight": "",
+      "timeline": [],
+      "funny": [],
+      "planet_type": "gas",
+      "board": []
+    },
+    {
+      "slug": "player",
+      "planet": "Passions",
+      "color": "#ff7ac8",
+      "planet_type": "gas",
+      "scene": "player",
+      "board": [],
+      "title": "My Passions",
+      "place": "",
+      "years": "",
+      "score": "",
+      "lat": null,
+      "lng": null,
+      "story": "Games, gym and anime.",
       "highlight": "",
       "timeline": [],
       "funny": []
@@ -190,7 +230,93 @@
       "story": "A new planet, still under construction.",
       "highlight": "",
       "timeline": [],
-      "funny": []
+      "funny": [],
+      "planet_type": "gas",
+      "board": []
     }
-  ]
+  ],
+  "learning": [
+    "Data Analytics",
+    "Cybersecurity"
+  ],
+  "player": {
+    "games": [
+      {
+        "icon": "🎮",
+        "name": "Free Fire",
+        "handle": "NoXx · Team Fluxx",
+        "stats": [
+          [
+            "Experience",
+            "E-athlete, 3 years"
+          ],
+          [
+            "Role",
+            "Sniper"
+          ],
+          [
+            "Level",
+            "72"
+          ]
+        ],
+        "win": "1st prize, college annual function"
+      },
+      {
+        "icon": "♟️",
+        "name": "Chess",
+        "handle": "Ittushar · Chess.com",
+        "stats": [
+          [
+            "Rapid rating",
+            "1070"
+          ]
+        ],
+        "win": "1st prize, +2 college tournament"
+      }
+    ],
+    "motto": "Discipline over mood.",
+    "top": [],
+    "anime": {
+      "Action": [
+        "Naruto",
+        "Naruto Shippuden",
+        "Black Clover",
+        "Demon Slayer",
+        "Attack on Titan",
+        "Jujutsu Kaisen",
+        "Solo Leveling",
+        "My Hero Academia",
+        "Chainsaw Man",
+        "Kaiju No. 8",
+        "One Punch Man"
+      ],
+      "Mind Games": [
+        "Death Note",
+        "Classroom of the Elite"
+      ],
+      "Sports": [
+        "Blue Lock",
+        "Haikyu!!"
+      ],
+      "Feels": [
+        "Your Lie in April",
+        "Your Name",
+        "A Silent Voice",
+        "Weathering with You",
+        "Suzume",
+        "I Want to Eat Your Pancreas",
+        "5 Centimeters per Second"
+      ]
+    },
+    "events": [
+      {
+        "year": "2nd year",
+        "items": [
+          "Managed an esports tournament at the fresher party and won 1st prize",
+          "1st prize in the Free Fire esports tournament at the annual function"
+        ]
+      }
+    ]
+  },
+  "instagram": "https://www.instagram.com/tusharrb.0"
 }

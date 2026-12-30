@@ -1,0 +1,3 @@
+{# Tells the browser where Three.js lives, both on Flask and on GitHub Pages #}
+{% set u = url_for('static', filename='vendor/three.module.js') %}
+<script type="importmap">{ "imports": { "three": "{{ u if u[0] in './' else './' ~ u }}" } }</script>

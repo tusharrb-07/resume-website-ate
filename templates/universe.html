@@ -10,29 +10,50 @@
   <canvas id="space" {% if has_photo %}data-photo="{{ url_for('static', filename='photo.jpg') }}"{% endif %}></canvas>
 
   <div id="intro">
-    {% if has_photo %}<img src="{{ url_for('static', filename='photo.jpg') }}" alt="Photo of {{ r.name }}">{% endif %}
-    <h1>{{ r.name }}</h1>
-    <p class="title">{{ r.title }}</p>
-    <p>{{ r.about }}</p>
-    <button id="enter">Enter my universe</button>
-    <a href="{{ url_for('resume') }}">View simple resume</a>
+    <div class="hero">
+      <div class="ring"></div><div class="ring two"></div>
+      <img src="{{ url_for('static', filename='hero.webp') }}" alt="Photo of {{ r.name }}">
+    </div>
+    <div class="card tilt">
+      <span class="tag">&#9679; EXPLORER ID</span>
+      <h1>{{ r.name }}</h1>
+      <p class="title">{{ r.title }}</p>
+      <p>{{ r.about }}</p>
+      <ul class="chips">{% for x in r.learning %}<li>Learning: {{ x }}</li>{% endfor %}</ul>
+      <p class="contact">
+        {% if r.email %}<a href="mailto:{{ r.email }}">&#9993; {{ r.email }}</a>{% endif %}
+        {% if r.linkedin %}<a href="{{ r.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+        {% if r.instagram %}<a href="{{ r.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+      </p>
+      <button id="enter">Enter my universe &rarr;</button>
+      <a href="{{ url_for('resume') }}">View simple resume</a>
+    </div>
   </div>
 
   <header>
     <strong>{{ r.name }}'s Universe</strong>
     <a href="{{ url_for('resume') }}">Simple resume</a>
   </header>
+  <aside id="peek" class="card"><span class="tag"></span><h3></h3><p></p></aside>
   <p id="hint">Drag to rotate. Tap a planet to visit.</p>
 
   <!-- Planet names. These links also work if 3D cannot load. -->
   <nav id="menu">
     {% for p in r.places %}
-      <a href="{{ url_for('place', slug=p.slug) }}" data-color="{{ p.color }}" data-slug="{{ p.slug }}"
-         {% if p.slug == 'skills' %}data-moons="{{ r.skills|length }}"{% endif %}>{{ p.planet }}</a>
+      <a href="{{ url_for('place', slug=p.slug) }}" data-color="{{ p.color }}" data-slug="{{ p.slug }}" data-type="{{ p.planet_type }}"
+         data-title="{{ p.title }}" data-info="{{ p.place or p.story }}"
+         {% if p.slug == 'skills' %}data-moons="{{ r.skills|length + r.learning|length }}"{% endif %}>{{ p.planet }}</a>
     {% endfor %}
   </nav>
   <div id="fade"></div>
 
+  <script>
+    const enter = () => document.body.classList.add("entered");
+    document.getElementById("enter").onclick = enter;
+    if (location.hash === "#in") enter();   // coming back from a planet
+  </script>
+  <script src="{{ url_for('static', filename='tilt.js') }}"></script>
+  {% include "_three.html" %}
   <script type="module" src="{{ url_for('static', filename='universe.js') }}"></script>
 </body>
 </html>

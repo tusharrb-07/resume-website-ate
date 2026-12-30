@@ -40,7 +40,8 @@ def place(slug):
     p = next((p for p in r["places"] if p["slug"] == slug), None)
     if p is None:
         abort(404)
-    return render_template("place.html", r=r, p=p, photos=memory_photos(slug))
+    page = "player.html" if slug == "player" else "place.html"
+    return render_template(page, r=r, p=p, photos=memory_photos(slug))
 
 
 @app.route("/resume/")

@@ -8,11 +8,12 @@
 </head>
 <body style="--c: #f4a259">
   <div id="hero">
-    <canvas id="scene" data-kind="school" data-sign="10th"></canvas>
+    <canvas id="scene" data-kind="school" data-sign="10th" data-board='["Balaji Govt. Higher Secondary School", "Mahichala"]'></canvas>
     <a class="back" href="../../index.html#in">&#128640; Back to universe</a>
   </div>
 
   <main>
+    <div class="head card tilt"><span class="tag">&#9679; PLANET 10TH</span>
     <h1>High School (10th)</h1>
     <p class="place">Balaji Government Higher Secondary School, Mahichala</p>
     <p class="muted">2022 &middot; Score: 77.7%</p>
@@ -21,8 +22,10 @@
         <a href="https://www.google.com/maps/search/?api=1&query=19.7843,82.8482">Open in map</a></p>
     
 
+    </div>
+
     
-    <section><h2>My experience</h2><p>I found some true friends here and had wonderful teachers. I am truly grateful to them.</p></section>
+    <section class="card tilt"><h2>My experience</h2><p>I found some true friends here and had wonderful teachers. I am truly grateful to them.</p></section>
 
     
 
@@ -32,6 +35,10 @@
     
     
   </main>
+  <script src="../../static/tilt.js"></script>
+  
+
+<script type="importmap">{ "imports": { "three": "../../static/vendor/three.module.js" } }</script>
   <script type="module" src="../../static/scene.js"></script>
 </body>
 </html>

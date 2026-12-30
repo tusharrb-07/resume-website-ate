@@ -8,29 +8,37 @@
 </head>
 <body style="--c: #57cc99">
   <div id="hero">
-    <canvas id="scene" data-kind="lab" data-sign="Skills"></canvas>
+    <canvas id="scene" data-kind="lab" data-sign="Skills" data-board='[]'></canvas>
     <a class="back" href="../../index.html#in">&#128640; Back to universe</a>
   </div>
 
   <main>
+    <div class="head card tilt"><span class="tag">&#9679; PLANET SKILLS</span>
     <h1>My Skills</h1>
     
     <p class="muted"></p>
     
 
+    </div>
+
     
     
 
     
 
     
-      <section><ul class="chips"><li>C</li><li>Python</li><li>HTML</li><li>CSS</li><li>Git / GitHub</li></ul></section>
+      <section class="card tilt"><h2>What I know</h2><ul class="chips"><li>C (basics)</li><li>Python</li><li>Flask</li><li>HTML</li><li>CSS</li><li>Git / GitHub</li></ul></section>
+      <section class="card tilt"><h2>Currently learning</h2><ul class="chips live"><li>Data Analytics</li><li>Cybersecurity</li></ul></section>
     
     
 
     
     
   </main>
+  <script src="../../static/tilt.js"></script>
+  
+
+<script type="importmap">{ "imports": { "three": "../../static/vendor/three.module.js" } }</script>
   <script type="module" src="../../static/scene.js"></script>
 </body>
 </html>
